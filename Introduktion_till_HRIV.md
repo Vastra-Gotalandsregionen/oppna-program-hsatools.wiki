@@ -1,50 +1,50 @@
-#labels HRIV
 
- * labels HRIV
- * Introduktion
- * Starthjälp för HRIV-utvecklare
- * Ramverk och Arkitekturbeskrivning
- * Webbservice i HRIV
- * Externa tjänster och funktioner i HRIV
-  * Katalog i väst
-  * Vårdval tjänsten
-  * Mina vårdkontakter
-  * Tillgänglighetsdatabasen
-  * Google Maps
 
+
+
+
+* Introduktion 
+* Starthj?lp f?r HRIV-utvecklare 
+* Ramverk och Arkitekturbeskrivning 
+* Webbservice i HRIV 
+* Externa tj?nster och funktioner i HRIV 
+ * Katalog i v?st 
+ * Mina v?rdkontakter 
+ * Tillg?nglighetsdatabasen 
+ * Google Maps 
 
 # Introduktion 
-Hitta-rätt-i-vården är en Java EE-webbapplikation vars syfte är att göra det möjligt att presentera vårdrelaterad information från en [HSA](http://www.carelink.se/tjanster/hsa/)-kompatibel datakälla (läs: LDAPv3-katalog). HRIV delar viss funktionalitet med applikationen Sök-i-Katalog som har samma gränssnitt mot datakällan.
+Hitta-r?tt-i-v?rden ?r en Java EE-webbapplikation vars syfte ?r att g?ra det m?jligt att presentera v?rdrelaterad information fr?n en [HSA](http://www.carelink.se/tjanster/hsa/ )-kompatibel datak?lla (l?s: LDAPv3-katalog). HRIV delar viss funktionalitet med applikationen S?k-i-Katalog som har samma gr?nssnitt mot datak?llan.
 
-Dokumentationen kring HRIV är tänkt att beskriva dess uppbyggnad och bör göra det enklare att underhålla och vidareutveckla applikationen.
+Dokumentationen kring HRIV ?r t?nkt att beskriva dess uppbyggnad och b?r g?ra det enklare att underh?lla och vidareutveckla applikationen.
 
-# Starthjälp för HRIV-utvecklare 
-För att enklare komma igång med HRIV projektet bör man läsa wiki sidan [HRIV_committers]
+# Starthj?lp f?r HRIV-utvecklare 
+F?r att enklare komma ig?ng med HRIV projektet b?r man l?sa wiki sidan  [ HRIV_committers ]  ( HRIV_committers ) 
 
 # Ramverk och Arkitekturbeskrivning 
-För att bättre förstå ramverk och arkitektur som HRIV använder sig av kan man läsa [Ramverk_i_HRIV] och  [Arkitekturen_i_HRIV]
+F?r att b?ttre f?rst? ramverk och arkitektur som HRIV anv?nder sig av kan man l?sa  [ Ramverk_i_HRIV ]  ( Ramverk_i_HRIV )  och   [ Arkitekturen_i_HRIV ]  ( Arkitekturen_i_HRIV ) 
 
 # Webbservice i HRIV 
-I HRIV finns två webservice tjänster som möjliggör hämtning av Personinformation och Enhetsinformation. Båda webbservicarna ligger under paketet HsaTools-HRIV-module-intsvc.
-Personinformation webbservicen är av typen REST och möjlig gör sökning av personinformation i KIV se [PersonalRecordService] för mer information.
+I HRIV finns tv? webservice tj?nster som m?jligg?r h?mtning av Personinformation och Enhetsinformation. B?da webbservicarna ligger under paketet HsaTools-HRIV-module-intsvc.
+Personinformation webbservicen ?r av typen REST och m?jlig g?r s?kning av personinformation i KIV se  [ PersonalRecordService ]  ( PersonalRecordService )  f?r mer information.
 
-Enhetsinformation webservicen är av typen SOAP och möjliggör hämtning av enhetsinformation med hjälp av hsa identity. se [Unit webservice](http://oppna-program-hsatools.googlecode.com/files/UnitDetails%20webservice.pdf) för mer information.
+Enhetsinformation webservicen ?r av typen SOAP och m?jligg?r h?mtning av enhetsinformation med hj?lp av hsa identity. se [Unit webservice](https://github.com/Vastra-Gotalandsregionen/oppna-program-hsatools//files/UnitDetails%20webservice.pdf ) f?r mer information.
 
-Båda tjänsterna är implementerade med hjälp av Spring webservice [Spring ws](http://static.springsource.org/spring-ws/sites/1.5/)
+B?da tj?nsterna ?r implementerade med hj?lp av Spring webservice [Spring ws](http://static.springsource.org/spring-ws/sites/1.5/ )
 
-# Externa tjänster och funktioner i HRIV 
+# Externa tj?nster och funktioner i HRIV 
 
-## Katalog i väst 
-Katalog i väst, förkortad till KIV, är en LDAP katalog som innehåller bland annat alla vårdenheter som finns i västra götalands regionen. HRIV använder sig av KIV för att hämta ut information  om en vårdenhet som presenteras på sidan.
+## Katalog i v?st 
+Katalog i v?st, f?rkortad till KIV, ?r en LDAP katalog som inneh?ller bland annat alla v?rdenheter som finns i v?stra g?talands regionen. HRIV anv?nder sig av KIV f?r att h?mta ut information  om en v?rdenhet som presenteras p? sidan.
 
-## Vårdval tjänsten 
-Med hjälp av integrationen med externa tjänsten vårdval kan medborgare i västra götaland själv lista sig till en vald vårdcentral på nätet. Tjänsten kan bara användas om man har e-legitimation, eftersom det krävs att man kan logga in på en säker sida med hjälp av sitt e-legitimation. Där kan användaren sedan lista sig till den vårdcentral som man har sökt upp på HRIV sidan. För mer information se [Arkitekturen_i_HRIV]
+== V?rdval tj?nsten ===
+Med hj?lp av integrationen med externa tj?nsten v?rdval kan medborgare i v?stra g?taland sj?lv lista sig till en vald v?rdcentral p? n?tet. Tj?nsten kan bara anv?ndas om man har e-legitimation, eftersom det kr?vs att man kan logga in p? en s?ker sida med hj?lp av sitt e-legitimation. D?r kan anv?ndaren sedan lista sig till den v?rdcentral som man har s?kt upp p? HRIV sidan. F?r mer information se  [ Arkitekturen_i_HRIV ]  ( Arkitekturen_i_HRIV ) 
 
-## Mina vårdkontakter 
-Med tjänsten Mina vårdkontakter har en användare möjligheten att på nätet att utföra vissa tjänster som till exempel beställa tid, av- och omboka tid, förnya recept eller be mottagningen kontakta dig. Även denna tjänst kräver att man har ett e-legitimation. För mer information se [Arkitekturen_i_HRIV]
+## Mina v?rdkontakter 
+Med tj?nsten Mina v?rdkontakter har en anv?ndare m?jligheten att p? n?tet att utf?ra vissa tj?nster som till exempel best?lla tid, av- och omboka tid, f?rnya recept eller be mottagningen kontakta dig. ?ven denna tj?nst kr?ver att man har ett e-legitimation. F?r mer information se  [ Arkitekturen_i_HRIV ]  ( Arkitekturen_i_HRIV ) 
 
-## Tillgänglighetsdatabasen 
-Med hjälp av integration av den externa tjänsten Tillgänglighetsdatabasen i HRIV kan funktionshindrade person få information som kan hjälpa en vid ett besök till vald vårdcentral. För mer information se [Arkitekturen_i_HRIV]
+## Tillg?nglighetsdatabasen 
+Med hj?lp av integration av den externa tj?nsten Tillg?nglighetsdatabasen i HRIV kan funktionshindrade person f? information som kan hj?lpa en vid ett bes?k till vald v?rdcentral. F?r mer information se  [ Arkitekturen_i_HRIV ]  ( Arkitekturen_i_HRIV ) 
 
 ## Google Maps 
-För att kunna visa vald vårdenhet på karta för användaren används integration av tjänsten Google map. För vidare läsning se [Google Maps](http://code.google.com/intl/sv-SE/apis/maps/index.html)
+F?r att kunna visa vald v?rdenhet p? karta f?r anv?ndaren anv?nds integration av tj?nsten Google map. F?r vidare l?sning se [Google Maps](http://code.google.com/intl/sv-SE/apis/maps/index.html )
