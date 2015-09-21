@@ -2,17 +2,17 @@
 
 
 
-# Drifts?ttning av HRIV 
+# Driftsättning av HRIV 
 
-Apache Tomcat ?r den rekommenderade applikationsservern och mer specifikt ?r det version 5.5.27 som har anv?nts.
+Apache Tomcat är den rekommenderade applikationsservern och mer specifikt är det version 5.5.27 som har använts.
 
-F?r att tolkandet av GET-parametrar ska fungera sm?rtfritt ?r det l?mpligt att anv?nda UTF-8 som teckenkodning. Ange d?rf?r attributet URIEncoding="UTF-8" p? l?mpligt Connector-element i server.xml.
+För att tolkandet av GET-parametrar ska fungera smärtfritt är det lämpligt att använda UTF-8 som teckenkodning. Ange därför attributet URIEncoding="UTF-8" på lämpligt Connector-element i server.xml.
 
-F?ljande system properties ska g?ras tillg?ngliga f?r HRIV om anslutning till v?rdvalssystemet ska fungera:<br/>
+Följande system properties ska göras tillgängliga för HRIV om anslutning till vårdvalssystemet ska fungera:<br/>
 javax.net.ssl.keyStoreType: Exempelvis pkcs12.<br/>
-javax.net.ssl.keyStore: S?kv?g till keystoren som h?ller klientcertifikatet som anv?nds f?r att ansluta till v?rdvalssystemet.<br/>
-javax.net.ssl.keyStorePassword=L?senord f?r ovan n?mnda keystore.<br/>
-ssnEncryptionKey: Nyckel som anv?nds f?r kryptering av personnummer vid v?rdvalslistning. Ska vara 24 tecken.
+javax.net.ssl.keyStore: Sökväg till keystoren som håller klientcertifikatet som används för att ansluta till vårdvalssystemet.<br/>
+javax.net.ssl.keyStorePassword=Lösenord för ovan nämnda keystore.<br/>
+ssnEncryptionKey: Nyckel som används för kryptering av personnummer vid vårdvalslistning. Ska vara 24 tecken.
 
-Note: Efter uppgradering till JDK 1.6.0_19 s? verkar det som om Sun/Oracle har styrt upp s?kerheten lite och d? fungerar det inte att peka ut nyckeln till V?rdvalslistningen enbart pga n?gon re-negotiation. F?r att det skall fungera m?ste ?ven
--Dsun.security.ssl.allowUnsafeRenegotiation=true l?ggas till.
+Note: Efter uppgradering till JDK 1.6.0_19 så verkar det som om Sun/Oracle har styrt upp säkerheten lite och då fungerar det inte att peka ut nyckeln till Vårdvalslistningen enbart pga någon re-negotiation. För att det skall fungera måste även
+-Dsun.security.ssl.allowUnsafeRenegotiation=true läggas till.

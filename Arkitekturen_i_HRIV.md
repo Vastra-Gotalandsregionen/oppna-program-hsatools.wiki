@@ -4,42 +4,42 @@
 
 # Inledning 
 
-HRIV kan anpassas s? att den kan anslutas till olika datak?llor genom att  [ implementera ]  ( implementera ) (Sokkomponenten_HsaTools_Search_composite_svc) ett [interface](https://github.com/Vastra-Gotalandsregionen//oppna-program-hsatools/source/browse/HsaTools/trunk/Search/composites/svc/src/main/java/se/vgregion/kivtools/search/svc/SearchService.java ). De tv? befintliga implementationerna ansluter till LDAP-kataloger. Den ena, som ansluter till Hallandskatalogen (HAK), f?ljer HSA-standarden v?l. Det ?r l?mpligt att utg? ifr?n [denna implementation](https://github.com/Vastra-Gotalandsregionen//oppna-program-hsatools/source/browse/#svn/HsaTools/trunk/Search/composites/svc/src/main/java/se/vgregion/kivtools/search/svc/impl/hak ) f?r att anpassa HRIV till andra LDAP-kataloger som bygger p? HSA-standarden.
+HRIV kan anpassas så att den kan anslutas till olika datakällor genom att  [ implementera ]  ( implementera ) (Sokkomponenten_HsaTools_Search_composite_svc) ett [interface](https://github.com/Vastra-Gotalandsregionen//oppna-program-hsatools/source/browse/HsaTools/trunk/Search/composites/svc/src/main/java/se/vgregion/kivtools/search/svc/SearchService.java ). De två befintliga implementationerna ansluter till LDAP-kataloger. Den ena, som ansluter till Hallandskatalogen (HAK), följer HSA-standarden väl. Det är lämpligt att utgå ifrån [denna implementation](https://github.com/Vastra-Gotalandsregionen//oppna-program-hsatools/source/browse/#svn/HsaTools/trunk/Search/composites/svc/src/main/java/se/vgregion/kivtools/search/svc/impl/hak ) för att anpassa HRIV till andra LDAP-kataloger som bygger på HSA-standarden.
 
 # Arkitekturen i HRIV 
 
-Ambitionen under utveckling av HRIV har varit att f?lja [referensarkitekturen](https://github.com/Vastra-Gotalandsregionen/oppna-program/wiki/Introduktion_till_RA ). HRIV tillh?r samma system som S?k i Katalog (SIK), HsaTools, men ?r en egen [verksamhetskomponent](https://github.com/Vastra-Gotalandsregionen/oppna-program/wiki/Anvisningar_Beroenden_Mellan_Komponenter ).
+Ambitionen under utveckling av HRIV har varit att följa [referensarkitekturen](https://github.com/Vastra-Gotalandsregionen/oppna-program/wiki/Introduktion_till_RA ). HRIV tillhör samma system som Sök i Katalog (SIK), HsaTools, men är en egen [verksamhetskomponent](https://github.com/Vastra-Gotalandsregionen/oppna-program/wiki/Anvisningar_Beroenden_Mellan_Komponenter ).
 
-HRIV presenterar data fr?n HSA-katalogen annorlunda ?n SIK men f?ds p? data p? samma s?tt varf?r HsaTools-Search-composite-svc kan ?teranv?ndas.
+HRIV presenterar data från HSA-katalogen annorlunda än SIK men föds på data på samma sätt varför HsaTools-Search-composite-svc kan återanvändas.
 
-I praktiken utg?rs HRIV av tre enheter som kan utg?ra tre projekt i utvecklingsmilj?n [Eclipse](http://www.eclipse.org/home/categories/index.php?category=enterprise ): HsaTools-HRIV-app, HsaTools-HRIV-composite-webcomp och HsaTools-HRIV-module-web.
+I praktiken utgörs HRIV av tre enheter som kan utgöra tre projekt i utvecklingsmiljön [Eclipse](http://www.eclipse.org/home/categories/index.php?category=enterprise ): HsaTools-HRIV-app, HsaTools-HRIV-composite-webcomp och HsaTools-HRIV-module-web.
 
-Det mesta arbetet sker i HsaTools-HRIV-composite-webcomp, som inneh?ller det som ska vara gemensamt f?r alla moduler, samt i modulen HsaTools-HRIV-module-web, den hittills enda modulen, som beskriver webbgr?nssnittet.
+Det mesta arbetet sker i HsaTools-HRIV-composite-webcomp, som innehåller det som ska vara gemensamt för alla moduler, samt i modulen HsaTools-HRIV-module-web, den hittills enda modulen, som beskriver webbgränssnittet.
 
-HsaTools-HRIV-app anv?nds f?r att skapa en EAR-fil.
+HsaTools-HRIV-app används för att skapa en EAR-fil.
 
-?versiktsbild med exempel fr?n V?stra G?taland:<br>
+Översiktsbild med exempel från Västra Götaland:<br>
 ![](https://github.com/Vastra-Gotalandsregionen/oppna-program-hsatools/wiki/bilder/HsaTools/HRIV/hriv_high_level_graph.png)
 <br> 
-?versiktsbild f?r tj?nster som anv?ndas i HRIV:<br>
+Översiktsbild för tjänster som användas i HRIV:<br>
 ![](https://github.com/Vastra-Gotalandsregionen/oppna-program-hsatools/wiki/bilder/HsaTools/HRIV/HRIV_services.png)
 
-Beskrivning av de olika tj?nsterna:<br>
+Beskrivning av de olika tjänsterna:<br>
 
 <b>1.</b>
-Tillg?nglighetsdatabasen ?r en extern tj?nst som en v?rdenhet kan vara kopplad till. Tj?nsten visar tillg?nglighetsinformation f?r den valda v?rdenheten. Tj?nsten ?r av typen REST service och best?r av tv? anrop. 
-F?r att h?mta v?rdenehetens unika id i tillg?nglighetsdatabasen anv?nds anropet
-http://tdb.episerverhotell.net/webservices/tdbdataservice.asmx/GetTDBId tillsammans med parametern HSAId inneh?llande v?rdenhetens "hsa identity".
+Tillgänglighetsdatabasen är en extern tjänst som en vårdenhet kan vara kopplad till. Tjänsten visar tillgänglighetsinformation för den valda vårdenheten. Tjänsten är av typen REST service och består av två anrop. 
+För att hämta vårdenehetens unika id i tillgänglighetsdatabasen används anropet
+http://tdb.episerverhotell.net/webservices/tdbdataservice.asmx/GetTDBId tillsammans med parametern HSAId innehållande vårdenhetens "hsa identity".
 
-F?r att h?mta tillg?nglighetsinformation f?r v?rdenheten anv?nds anropet
-http://tdb.episerverhotell.net/webservices/tdbdataservice.asmx/GetFacility tillsammans med parametern langId som ?r siffra f?r vilket spr?k informationen skall visas f?r. Och parametern facilityId som ?r v?rdenhetens unika id i tillg?nglighetsdatabasen. 
+För att hämta tillgänglighetsinformation för vårdenheten används anropet
+http://tdb.episerverhotell.net/webservices/tdbdataservice.asmx/GetFacility tillsammans med parametern langId som är siffra för vilket språk informationen skall visas för. Och parametern facilityId som är vårdenhetens unika id i tillgänglighetsdatabasen. 
 
 <b>2.</b>
-Mina v?rdkontakter ?r en extern e-tj?nst f?r att kommunicera med vald v?rdenhet. 
-Med e-tj?nsten Mina v?rdkontakter (www.minavardkontakter.se) kan du till exempel best?lla tid, av- och omboka tid, f?rnya recept eller be mottagningen kontakta dig. Varje mottagning best?mmer vilka ?renden man kan utf?ra hos dem. 
+Mina vårdkontakter är en extern e-tjänst för att kommunicera med vald vårdenhet. 
+Med e-tjänsten Mina vårdkontakter (www.minavardkontakter.se) kan du till exempel beställa tid, av- och omboka tid, förnya recept eller be mottagningen kontakta dig. Varje mottagning bestämmer vilka ärenden man kan utföra hos dem. 
 
 <b>3.</b>
-V?rdval ?r en tj?nst som tillhandah?lls av VGR och m?jligg?r f?r medborgare i V?stra G?taland att lista sig p? en vald v?rdcentral. Tj?nsten kr?ver att anv?ndaren har e-legitimation f?r att kunna anv?nda sig av tj?nsten. Tj?nsten v?rdval best?r av en SOAP webservice mot VGR som registrerar anv?ndarens v?rdval. V?rdaval tj?nsten anv?nder ?ven sig av en autentiserings service som tillhandah?ls av Signicat (http://www.signicat.com). 
+Vårdval är en tjänst som tillhandahålls av VGR och möjliggör för medborgare i Västra Götaland att lista sig på en vald vårdcentral. Tjänsten kräver att användaren har e-legitimation för att kunna använda sig av tjänsten. Tjänsten vårdval består av en SOAP webservice mot VGR som registrerar användarens vårdval. Vårdaval tjänsten använder även sig av en autentiserings service som tillhandahåls av Signicat (http://www.signicat.com). 
 
 
-L?s om [s?kkomponentanpassningar](https://github.com/Vastra-Gotalandsregionen/oppna-program-hsatools/wiki/Sokkomponenten_HsaTools_Search_composite_svc ) f?r en introduktion av de anpassningar som kan g?ras i HRIV.
+Läs om [sökkomponentanpassningar](https://github.com/Vastra-Gotalandsregionen/oppna-program-hsatools/wiki/Sokkomponenten_HsaTools_Search_composite_svc ) för en introduktion av de anpassningar som kan göras i HRIV.
